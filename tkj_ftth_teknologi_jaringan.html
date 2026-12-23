@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TKJ & FTTH | Teknologi Jaringan</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: {
+              dark: '#500000',
+              DEFAULT: '#780000',
+              light: '#a00000',
+            },
+            accent: {
+              DEFAULT: '#ff4b4b',
+              soft: '#ff6b6b',
+            },
+          },
+          fontFamily: {
+            sans: ['Arial', 'Helvetica', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Reset dan gaya dasar sesuai desain asli pengguna */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f5f5;
+      color: #222;
+      overflow-x: hidden;
+    }
+    /* Navbar fixed dengan efek blur */
+    .navbar-fixed {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(120, 0, 0, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.25);
+    }
+    .nav-link {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover {
+      color: #ff6b6b;
+    }
+    /* Hero section dengan cover foto lab TKJ + overlay gradient merah tua */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 110px 20px 60px;
+      background:
+        linear-gradient(rgba(80, 0, 0, 0.72), rgba(160, 0, 0, 0.72)),
+        url("cover-lab-tkj.jpg") center 25% / cover no-repeat,
+        #3a0000;
+      overflow: hidden;
+    }
+    .hero-svg-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+    /* Animasi denyut cahaya halus untuk node fiber optik */
+    @keyframes pulseNode {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    .node-pulse {
+      transform-origin: center;
+      animation: pulseNode 3s ease-in-out infinite;
+    }
+    .node-pulse-delay {
+      transform-origin: center;
+      animation: pulseNode 3.6s ease-in-out infinite 1.2s;
+    }
+    /* Efek hover kartu */
+    .card-elevate {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-elevate:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(120, 0, 0, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-[#f5f5f5] text-[#222]">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar-fixed px-[7%] py-[15px] flex items-center justify-between">
+    <!-- Logo asli: putih dengan aksen span #ff4b4b -->
+    <a href="#beranda" class="text-white text-[23px] font-bold tracking-tight no-underline">
+      TKJ <span class="text-[#ff4b4b]">&amp; FTTH</span>
+    </a>
+
+    <!-- Menu Desktop -->
+    <ul class="hidden md:flex items-center gap-[25px] list-none">
+      <li><a href="#beranda" class="nav-link">Beranda</a></li>
+      <li><a href="#tentang" class="nav-link">Tentang</a></li>
+      <li><a href="#materi" class="nav-link">Materi</a></li>
+      <li><a href="#ftth" class="nav-link">FTTH</a></li>
+      <li><a href="#galeri" class="nav-link">Galeri</a></li>
+    </ul>
+
+    <!-- Tombol Hamburger Mobile -->
+    <button
+      id="menu-btn"
+      type="button"
+      aria-label="Buka menu navigasi"
+      aria-expanded="false"
+      class="md:hidden text-white p-2 rounded-lg hover:bg-white/15 transition-colors focus:outline-none focus:ring-2 focus:ring-[#ff6b6b]"
+    >
+      <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Dropdown Menu Mobile -->
+  <div
+    id="mobile-menu"
+    class="hidden fixed top-[60px] left-0 w-full z-[999] bg-[rgba(120,0,0,0.97)] backdrop-blur-md border-t border-white/15 md:hidden shadow-xl"
+  >
+    <ul class="flex flex-col py-4 px-[7%] gap-3 list-none">
+      <li><a href="#beranda" class="mobile-link nav-link block py-2">Beranda</a></li>
+      <li><a href="#tentang" class="mobile-link nav-link block py-2">Tentang</a></li>
+      <li><a href="#materi" class="mobile-link nav-link block py-2">Materi</a></li>
+      <li><a href="#ftth" class="mobile-link nav-link block py-2">FTTH</a></li>
+      <li><a href="#galeri" class="mobile-link nav-link block py-2">Galeri</a></li>
+      <li><a href="#kontak" class="mobile-link nav-link block py-2">Kontak</a></li>
+    </ul>
+  </div>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <header id="beranda" class="hero">
+    <!-- Latar belakang vektor SVG inline jaringan fiber optik menyala (100% offline-safe) -->
+    <svg
+      class="hero-svg-bg"
+      viewBox="0 0 1440 800"
+      preserveAspectRatio="xMidYMid slice"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="heroGlow1" cx="20%" cy="30%" r="45%">
+          <stop offset="0%" stop-color="#ff4b4b" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#500000" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="heroGlow2" cx="80%" cy="70%" r="50%">
+          <stop offset="0%" stop-color="#ff8a8a" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#780000" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="fiberLine" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ff4b4b" stop-opacity="0.15" />
+          <stop offset="50%" stop-color="#ffffff" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#ff6b6b" stop-opacity="0.2" />
+        </linearGradient>
+        <linearGradient id="fiberLineRed" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff6b6b" stop-opacity="0.1" />
+          <stop offset="45%" stop-color="#ff4b4b" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.3" />
+        </linearGradient>
+        <pattern id="gridPattern" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+        </pattern>
+      </defs>
+
+      <!-- Dasar & grid teknologi -->
+      <rect width="1440" height="800" fill="url(#gridPattern)" />
+      <rect width="1440" height="800" fill="url(#heroGlow1)" />
+      <rect width="1440" height="800" fill="url(#heroGlow2)" />
+
+      <!-- Jalur kabel fiber optik melengkung -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M-40 620 C 260 520, 420 220, 760 340 S 1180 560, 1480 210" stroke="url(#fiberLine)" stroke-width="2.5" />
+        <path d="M-40 240 C 280 340, 480 610, 860 440 S 1220 180, 1480 390" stroke="url(#fiberLineRed)" stroke-width="2" />
+        <path d="M-20 420 C 310 380, 620 140, 980 260 S 1280 420, 1480 120" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="10 8" />
+        <path d="M120 -20 C 240 220, 520 390, 740 580 S 1120 760, 1440 660" stroke="rgba(255,107,107,0.32)" stroke-width="1.8" />
+        <path d="M1320 -20 C 1180 220, 920 340, 640 220 S 260 120, -40 290" stroke="rgba(255,255,255,0.2)" stroke-width="1.4" />
+      </g>
+
+      <!-- Garis koneksi antar node jaringan -->
+      <g stroke="rgba(255,255,255,0.22)" stroke-width="1.2">
+        <line x1="210" y1="210" x2="460" y2="330" />
+        <line x1="460" y1="330" x2="760" y2="340" />
+        <line x1="760" y1="340" x2="980" y2="260" />
+        <line x1="980" y1="260" x2="1220" y2="340" />
+        <line x1="460" y1="330" x2="540" y2="560" />
+        <line x1="540" y1="560" x2="860" y2="440" />
+        <line x1="860" y1="440" x2="1120" y2="590" />
+        <line x1="210" y1="520" x2="540" y2="560" />
+        <line x1="760" y1="340" x2="860" y2="440" />
+      </g>
+
+      <!-- Node cahaya fiber optik -->
+      <g>
+        <circle class="node-pulse" cx="210" cy="210" r="7" fill="#fff" />
+        <circle cx="210" cy="210" r="16" fill="none" stroke="#ff6b6b" stroke-opacity="0.5" stroke-width="1.5" />
+
+        <circle class="node-pulse-delay" cx="460" cy="330" r="8" fill="#ff4b4b" />
+        <circle cx="460" cy="330" r="20" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="1.5" />
+
+        <circle class="node-pulse" cx="760" cy="340" r="9" fill="#fff" />
+        <circle cx="760" cy="340" r="22" fill="none" stroke="#ff4b4b" stroke-opacity="0.6" stroke-width="2" />
+
+        <circle class="node-pulse-delay" cx="980" cy="260" r="7" fill="#ff6b6b" />
+        <circle cx="980" cy="260" r="18" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="1.5" />
+
+        <circle class="node-pulse" cx="1220" cy="340" r="8" fill="#fff" />
+        <circle cx="1220" cy="340" r="18" fill="none" stroke="#ff6b6b" stroke-opacity="0.5" stroke-width="1.5" />
+
+        <circle class="node-pulse-delay" cx="540" cy="560" r="7" fill="#ff4b4b" />
+        <circle class="node-pulse" cx="860" cy="440" r="8" fill="#fff" />
+        <circle class="node-pulse-delay" cx="1120" cy="590" r="6" fill="#ff6b6b" />
+        <circle class="node-pulse" cx="210" cy="520" r="6" fill="#fff" />
+      </g>
+
+      <!-- Lapisan overlay merah tua agar teks selalu kontras & tajam -->
+      <rect width="1440" height="800" fill="rgba(80, 0, 0, 0.35)" />
+    </svg>
+
+    <!-- Konten Utama Hero -->
+    <div class="hero-content max-w-4xl mx-auto">
+      <span class="inline-block px-4 py-1.5 mb-5 rounded-full bg-white/15 border border-white/25 text-xs sm:text-sm font-bold tracking-wider uppercase">
+        Teknik Komputer &amp; Jaringan • Fiber To The Home
+      </span>
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-5 drop-shadow">
+        Teknologi Jaringan <span class="text-[#ff4b4b]">TKJ</span> &amp; <span class="text-[#ff6b6b]">FTTH</span> Modern
+      </h1>
+      <p class="text-base sm:text-lg lg:text-xl text-white/90 max-w-2xl mx-auto mb-8 leading-relaxed">
+        Sumber belajar lengkap seputar jaringan LAN &amp; kabel UTP RJ45, konfigurasi MikroTik RouterBOARD &amp; Hotspot, Firewall Layer 7, administrasi server, hingga arsitektur Fiber To The Home (FTTH).
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="#materi"
+          class="px-7 py-3.5 rounded-xl bg-[#ff4b4b] hover:bg-[#ff6b6b] text-white font-bold shadow-lg transition-all no-underline"
+        >
+          Jelajahi Materi TKJ
+        </a>
+        <a
+          href="#ftth"
+          class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/35 text-white font-bold transition-all no-underline"
+        >
+          Lihat Diagram FTTH
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== TENTANG TKJ & FTTH ==================== -->
+  <section id="tentang" class="py-20 px-[7%] bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-[#a00000] font-bold text-sm uppercase tracking-wider">Pengenalan</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 text-[#222]">Tentang TKJ &amp; FTTH</h2>
+        <div class="w-20 h-1 bg-[#ff4b4b] mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-[#f5f5f5] p-8 rounded-2xl border border-gray-200 card-elevate">
+          <div class="w-12 h-12 rounded-xl bg-[#780000] text-white flex items-center justify-center mb-4 font-bold text-lg">
+            TKJ
+          </div>
+          <h3 class="text-2xl font-bold text-[#780000] mb-3">Teknik Komputer &amp; Jaringan</h3>
+          <p class="text-[#333] leading-relaxed mb-4">
+            Kompetensi keahlian yang fokus pada perakitan komputer, instalasi jaringan lokal (LAN) &amp; luas (WAN), manajemen perangkat routing MikroTik, keamanan firewall, hingga pengelolaan server Linux.
+          </p>
+          <ul class="space-y-2 text-sm text-[#444] list-none">
+            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#ff4b4b]"></span> Instalasi kabel UTP (Cat5e/Cat6) &amp; konektor RJ45</li>
+            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#ff4b4b]"></span> Routing, DHCP, NAT, dan Hotspot MikroTik</li>
+            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#ff4b4b]"></span> Administrasi DNS, Web, FTP, dan Mail Server</li>
+          </ul>
+        </div>
+
+        <div class="bg-[#f5f5f5] p-8 rounded-2xl border border-gray-200 card-elevate">
+          <div class="w-12 h-12 rounded-xl bg-[#a00000] text-white flex items-center justify-center mb-4 font-bold text-sm">
+            FTTH
+          </div>
+          <h3 class="text-2xl font-bold text-[#780000] mb-3">Fiber To The Home</h3>
+          <p class="text-[#333] leading-relaxed mb-4">
+            Arsitektur jaringan akses broadband yang menghantarkan sinyal internet berkecepatan tinggi melalui serat optik langsung dari sentral operator (OLT) sampai ke perangkat pelanggan (ONT/Router).
+          </p>
+          <ul class="space-y-2 text-sm text-[#444] list-none">
+            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#ff4b4b]"></span> Bandwidth simetris sangat besar dan latensi rendah</li>
+            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#ff4b4b]"></span> Tahan interferensi elektromagnetik &amp; jarak jangkau jauh</li>
+            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#ff4b4b]"></span> Mendukung layanan Triple Play (Internet, Voice, IPTV)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MATERI UTAMA TKJ ==================== -->
+  <section id="materi" class="py-20 px-[7%] bg-[#f5f5f5]">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-[#a00000] font-bold text-sm uppercase tracking-wider">Kurikulum Inti</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 text-[#222]">Materi Utama TKJ</h2>
+        <div class="w-20 h-1 bg-[#ff4b4b] mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 card-elevate flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-[#780000]/10 text-[#780000] flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-[#780000] mb-2">Jaringan LAN &amp; Kabel UTP</h3>
+          <p class="text-sm text-[#444] leading-relaxed flex-1">
+            Teknik crimping kabel UTP (Cat5e/Cat6) ke konektor RJ45 dengan standar urutan warna T568A dan T568B untuk tipe Straight-Through maupun Crossover.
+          </p>
+          <span class="mt-4 inline-block text-xs font-bold text-[#a00000] bg-[#a00000]/10 px-3 py-1 rounded-full w-fit">UTP • RJ45 • T568B</span>
+        </article>
+
+        <article class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 card-elevate flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-[#780000]/10 text-[#780000] flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-[#780000] mb-2">MikroTik RouterBOARD</h3>
+          <p class="text-sm text-[#444] leading-relaxed flex-1">
+            Konfigurasi IP Address, DHCP Server, NAT Masquerade, halaman login Hotspot, User Profile, serta manajemen bandwidth menggunakan Simple Queue.
+          </p>
+          <span class="mt-4 inline-block text-xs font-bold text-[#a00000] bg-[#a00000]/10 px-3 py-1 rounded-full w-fit">Winbox • Hotspot • NAT</span>
+        </article>
+
+        <article class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 card-elevate flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-[#780000]/10 text-[#780000] flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-[#780000] mb-2">Firewall &amp; Layer 7</h3>
+          <p class="text-sm text-[#444] leading-relaxed flex-1">
+            Pengamanan jaringan dengan Filter Rules, blokir ekstensi file (MP3/MKV), pemblokiran situs tertentu, serta pembatasan konten via Layer 7 Protocol.
+          </p>
+          <span class="mt-4 inline-block text-xs font-bold text-[#a00000] bg-[#a00000]/10 px-3 py-1 rounded-full w-fit">Filter Rule • Layer 7</span>
+        </article>
+
+        <article class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 card-elevate flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-[#780000]/10 text-[#780000] flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-[#780000] mb-2">Administrasi Server</h3>
+          <p class="text-sm text-[#444] leading-relaxed flex-1">
+            Instalasi dan pengelolaan server Linux/Debian mencakup DNS Server, Web Server (Apache/Nginx), DHCP, FTP, Mail Server, dan monitoring jaringan.
+          </p>
+          <span class="mt-4 inline-block text-xs font-bold text-[#a00000] bg-[#a00000]/10 px-3 py-1 rounded-full w-fit">Linux • DNS • Web</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TEKNOLOGI & DIAGRAM FTTH ==================== -->
+  <section id="ftth" class="py-20 px-[7%] bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-[#a00000] font-bold text-sm uppercase tracking-wider">Arsitektur Serat Optik</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 text-[#222]">Teknologi &amp; Alur Jaringan FTTH</h2>
+        <div class="w-20 h-1 bg-[#ff4b4b] mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="bg-[#780000] rounded-2xl p-6 sm:p-8 mb-10 shadow-lg text-white">
+        <h3 class="text-xl font-bold text-center mb-6">Diagram Alur: OLT → ODF → Feeder → ODC → Distribution → ODP → Dropcore → ONT/Router</h3>
+        <div class="w-full overflow-x-auto">
+          <svg
+            viewBox="0 0 1120 220"
+            class="w-full min-w-[760px] h-auto"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Diagram alur arsitektur jaringan FTTH dari OLT hingga ONT/Router"
+          >
+            <defs>
+              <linearGradient id="cableGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ff6b6b" />
+                <stop offset="50%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#ff4b4b" />
+              </linearGradient>
+              <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#ff6b6b" />
+              </marker>
+            </defs>
+
+            <line x1="115" y1="95" x2="185" y2="95" stroke="url(#cableGlow)" stroke-width="4" marker-end="url(#arrowHead)" />
+            <line x1="295" y1="95" x2="365" y2="95" stroke="url(#cableGlow)" stroke-width="4" marker-end="url(#arrowHead)" />
+            <line x1="475" y1="95" x2="545" y2="95" stroke="url(#cableGlow)" stroke-width="4" marker-end="url(#arrowHead)" />
+            <line x1="655" y1="95" x2="725" y2="95" stroke="url(#cableGlow)" stroke-width="4" marker-end="url(#arrowHead)" />
+            <line x1="835" y1="95" x2="905" y2="95" stroke="url(#cableGlow)" stroke-width="4" marker-end="url(#arrowHead)" />
+            <line x1="1015" y1="95" x2="1045" y2="95" stroke="url(#cableGlow)" stroke-width="4" />
+
+            <g transform="translate(15, 45)">
+              <rect width="100" height="100" rx="14" fill="rgba(255,255,255,0.12)" stroke="#ff6b6b" stroke-width="2" />
+              <rect x="18" y="22" width="64" height="32" rx="4" fill="#2b0000" stroke="#fff" stroke-width="1.5" />
+              <circle cx="30" cy="38" r="3" fill="#4ade80" />
+              <circle cx="42" cy="38" r="3" fill="#ff4b4b" />
+              <rect x="52" y="32" width="20" height="12" rx="2" fill="#555" />
+              <text x="50" y="76" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">OLT</text>
+              <text x="50" y="92" text-anchor="middle" fill="#ffdede" font-size="9">Central Office</text>
+            </g>
+
+            <g transform="translate(195, 45)">
+              <rect width="100" height="100" rx="14" fill="rgba(255,255,255,0.12)" stroke="#ff6b6b" stroke-width="2" />
+              <rect x="26" y="18" width="48" height="42" rx="4" fill="#2b0000" stroke="#fff" stroke-width="1.5" />
+              <line x1="34" y1="28" x2="66" y2="28" stroke="#ff6b6b" stroke-width="2" />
+              <line x1="34" y1="38" x2="66" y2="38" stroke="#fff" stroke-width="2" />
+              <line x1="34" y1="48" x2="66" y2="48" stroke="#ff6b6b" stroke-width="2" />
+              <text x="50" y="76" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">ODF</text>
+              <text x="50" y="92" text-anchor="middle" fill="#ffdede" font-size="9">Terminasi Optik</text>
+            </g>
+
+            <g transform="translate(375, 45)">
+              <rect width="100" height="100" rx="14" fill="rgba(255,255,255,0.12)" stroke="#ff6b6b" stroke-width="2" />
+              <rect x="24" y="16" width="52" height="44" rx="5" fill="#d4d4d8" stroke="#fff" stroke-width="1.5" />
+              <rect x="31" y="24" width="38" height="28" rx="2" fill="#52525b" />
+              <circle cx="50" cy="38" r="5" fill="#ff4b4b" />
+              <text x="50" y="76" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">ODC</text>
+              <text x="50" y="92" text-anchor="middle" fill="#ffdede" font-size="9">Splitter 1:4 / 1:8</text>
+            </g>
+
+            <g transform="translate(555, 45)">
+              <rect width="100" height="100" rx="14" fill="rgba(255,255,255,0.12)" stroke="#ff6b6b" stroke-width="2" />
+              <rect x="28" y="18" width="44" height="42" rx="6" fill="#f4f4f5" stroke="#fff" stroke-width="1.5" />
+              <circle cx="40" cy="34" r="3.5" fill="#780000" />
+              <circle cx="50" cy="34" r="3.5" fill="#780000" />
+              <circle cx="60" cy="34" r="3.5" fill="#780000" />
+              <circle cx="45" cy="46" r="3.5" fill="#ff4b4b" />
+              <circle cx="55" cy="46" r="3.5" fill="#ff4b4b" />
+              <text x="50" y="76" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">ODP</text>
+              <text x="50" y="92" text-anchor="middle" fill="#ffdede" font-size="9">Tiang / Distribusi</text>
+            </g>
+
+            <g transform="translate(735, 45)">
+              <rect width="100" height="100" rx="14" fill="rgba(255,255,255,0.12)" stroke="#ff6b6b" stroke-width="2" />
+              <path d="M18 40 C 38 18, 62 60, 82 36" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="18" cy="40" r="4" fill="#ff4b4b" />
+              <circle cx="82" cy="36" r="4" fill="#ff4b4b" />
+              <text x="50" y="76" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">Dropcore</text>
+              <text x="50" y="92" text-anchor="middle" fill="#ffdede" font-size="9">Kabel ke Rumah</text>
+            </g>
+
+            <g transform="translate(915, 45)">
+              <rect width="100" height="100" rx="14" fill="rgba(255,255,255,0.12)" stroke="#ff6b6b" stroke-width="2" />
+              <rect x="18" y="34" width="64" height="24" rx="4" fill="#ffffff" stroke="#ff4b4b" stroke-width="1.5" />
+              <line x1="28" y1="34" x2="28" y2="18" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="72" y1="34" x2="72" y2="18" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="30" cy="46" r="2.8" fill="#22c55e" />
+              <circle cx="40" cy="46" r="2.8" fill="#22c55e" />
+              <circle cx="50" cy="46" r="2.8" fill="#3b82f6" />
+              <text x="50" y="76" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">ONT</text>
+              <text x="50" y="92" text-anchor="middle" fill="#ffdede" font-size="9">Router Pelanggan</text>
+            </g>
+
+            <text x="150" y="185" text-anchor="middle" fill="#ffd1d1" font-size="11" font-weight="bold">Patchcord</text>
+            <text x="330" y="185" text-anchor="middle" fill="#ffd1d1" font-size="11" font-weight="bold">Kabel Feeder</text>
+            <text x="510" y="185" text-anchor="middle" fill="#ffd1d1" font-size="11" font-weight="bold">Distribusi</text>
+            <text x="690" y="185" text-anchor="middle" fill="#ffd1d1" font-size="11" font-weight="bold">Kabel Drop</text>
+            <text x="870" y="185" text-anchor="middle" fill="#ffd1d1" font-size="11" font-weight="bold">Roset / SC-APC</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-[#f5f5f5] p-6 rounded-2xl border border-gray-200 card-elevate">
+          <h3 class="text-lg font-bold text-[#780000] mb-2">1. Feeder &amp; Distribusi</h3>
+          <p class="text-sm text-[#444] leading-relaxed">
+            Kabel feeder membawa sinyal dari <strong>OLT/ODF</strong> menuju <strong>ODC</strong>, lalu dipecah dengan passive splitter ke jaringan distribusi hingga <strong>ODP</strong> di area pelanggan.
+          </p>
+        </div>
+        <div class="bg-[#f5f5f5] p-6 rounded-2xl border border-gray-200 card-elevate">
+          <h3 class="text-lg font-bold text-[#780000] mb-2">2. Splicing Fiber Optik</h3>
+          <p class="text-sm text-[#444] leading-relaxed">
+            Penyambungan inti serat optik dengan <strong>Fusion Splicer</strong> melalui tahap stripping, cleaning alkohol, cleaving 90°, fusion arc, dan perlindungan protection sleeve.
+          </p>
+        </div>
+        <div class="bg-[#f5f5f5] p-6 rounded-2xl border border-gray-200 card-elevate">
+          <h3 class="text-lg font-bold text-[#780000] mb-2">3. Pengukuran OPM</h3>
+          <p class="text-sm text-[#444] leading-relaxed">
+            <strong>Optical Power Meter (OPM)</strong> mengukur daya redaman sinyal dalam satuan <code>dBm</code> pada panjang gelombang 1310nm, 1490nm, atau 1550nm untuk memastikan kualitas koneksi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALERI PERANGKAT JARINGAN ==================== -->
+  <section id="galeri" class="py-20 px-[7%] bg-[#f5f5f5]">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-[#a00000] font-bold text-sm uppercase tracking-wider">Visualisasi Perangkat</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2 text-[#222]">Galeri Perangkat Jaringan</h2>
+        <div class="w-20 h-1 bg-[#ff4b4b] mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 card-elevate">
+          <div class="bg-gradient-to-br from-[#2a0505] to-[#780000] p-4 flex items-center justify-center">
+            <svg viewBox="0 0 360 210" class="w-full h-44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Router dan Switch MikroTik dengan port Ethernet dan indikator LED">
+              <circle cx="180" cy="105" r="95" fill="#ff4b4b" fill-opacity="0.12" />
+              <rect x="65" y="28" width="10" height="62" rx="4" fill="#d4d4d8" />
+              <rect x="285" y="28" width="10" height="62" rx="4" fill="#d4d4d8" />
+              <rect x="35" y="82" width="290" height="82" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+              <path d="M35 154 h290 a10 10 0 0 1 -10 10 h-270 a10 10 0 0 1 -10 -10 z" fill="#cbd5e1" />
+              <rect x="52" y="96" width="105" height="6" rx="3" fill="#780000" />
+              <text x="52" y="122" fill="#334155" font-size="14" font-weight="bold">RouterBOARD</text>
+              <g>
+                <circle cx="230" cy="102" r="4" fill="#22c55e" />
+                <text x="230" y="116" text-anchor="middle" fill="#475569" font-size="7" font-weight="bold">PWR</text>
+                <circle cx="252" cy="102" r="4" fill="#38bdf8" />
+                <text x="252" y="116" text-anchor="middle" fill="#475569" font-size="7" font-weight="bold">USR</text>
+                <circle cx="274" cy="102" r="4" fill="#22c55e" />
+                <text x="274" y="116" text-anchor="middle" fill="#475569" font-size="7" font-weight="bold">ETH1</text>
+                <circle cx="296" cy="102" r="4" fill="#facc15" />
+                <text x="296" y="116" text-anchor="middle" fill="#475569" font-size="7" font-weight="bold">ETH2</text>
+              </g>
+              <g transform="translate(55, 134)">
+                <rect x="0" y="0" width="32" height="24" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+                <rect x="7" y="4" width="18" height="12" fill="#0f172a" />
+                <rect x="10" y="16" width="12" height="5" fill="#eab308" />
+
+                <rect x="46" y="0" width="32" height="24" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+                <rect x="53" y="4" width="18" height="12" fill="#0f172a" />
+                <rect x="56" y="16" width="12" height="5" fill="#eab308" />
+
+                <rect x="92" y="0" width="32" height="24" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+                <rect x="99" y="4" width="18" height="12" fill="#0f172a" />
+                <rect x="102" y="16" width="12" height="5" fill="#eab308" />
+              </g>
+            </svg>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-[#780000] text-lg mb-1">Router &amp; Switch MikroTik</h3>
+            <p class="text-sm text-[#444]">Perangkat routing, manajemen hotspot, queue bandwidth, dan firewall jaringan.</p>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 card-elevate">
+          <div class="p-2 bg-white">
+            <img
+              src="cover-lab-tkj.jpg"
+              alt="Foto dokumentasi siswa TKJ di laboratorium komputer"
+              class="w-full h-44 object-cover object-[center_25%] rounded-xl"
+            />
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-[#780000] text-lg mb-1">Laboratorium &amp; Praktik TKJ</h3>
+            <p class="text-sm text-[#444]">Dokumentasi praktik jaringan, konfigurasi router, dan simulasi UKK di lab.</p>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 card-elevate">
+          <div class="bg-gradient-to-br from-[#2a0505] to-[#780000] p-4 flex items-center justify-center">
+            <svg viewBox="0 0 360 210" class="w-full h-44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi konektor RJ45 dan urutan kabel UTP standar T568B">
+              <rect x="35" y="92" width="110" height="26" rx="12" fill="#334155" stroke="#94a3b8" stroke-width="2" />
+              <line x1="145" y1="96" x2="180" y2="96" stroke="#fb923c" stroke-width="4" />
+              <line x1="145" y1="101" x2="180" y2="101" stroke="#f97316" stroke-width="4" />
+              <line x1="145" y1="106" x2="180" y2="106" stroke="#4ade80" stroke-width="4" />
+              <line x1="145" y1="111" x2="180" y2="111" stroke="#38bdf8" stroke-width="4" />
+              <rect x="180" y="76" width="125" height="58" rx="8" fill="#e2e8f0" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="2" />
+              <rect x="285" y="84" width="32" height="42" rx="4" fill="#eab308" stroke="#a16207" stroke-width="1.5" />
+              <text x="180" y="168" text-anchor="middle" fill="#ffd1d1" font-size="12" font-weight="bold">Standar T568B • RJ45</text>
+            </svg>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-[#780000] text-lg mb-1">Kabel UTP &amp; Konektor RJ45</h3>
+            <p class="text-sm text-[#444]">Pemasangan pin standar T568B untuk koneksi LAN stabil antar perangkat.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KONTAK & FOOTER ==================== -->
+  <footer id="kontak" class="bg-[#780000] text-white py-12 px-[7%]">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="text-xl font-bold">TKJ <span class="text-[#ff4b4b]">&amp; FTTH</span></div>
+        <p class="text-sm text-white/80 mt-1">Portal pembelajaran jaringan komputer dan serat optik.</p>
+      </div>
+      <div class="text-sm text-white/85">
+        Pastikan file <code>cover-lab-tkj.jpg</code> berada di folder yang sama dengan file HTML ini.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function setMenuState(isOpen) {
+      mobileMenu.classList.toggle('hidden', !isOpen);
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.contains('hidden');
+      setMenuState(isOpen);
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => setMenuState(false));
+    });
+  </script>
+</body>
+</html>
